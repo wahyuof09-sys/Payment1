@@ -1,0 +1,475 @@
+html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway - Transfer DANA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .payment-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-header i {
+            font-size: 2.5rem;
+            color: #00a8ff;
+            margin-right: 15px;
+        }
+        
+        .card-header h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+        
+        .payment-info {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #00a8ff;
+        }
+        
+        .payment-info h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .payment-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .phone-number {
+            font-size: 1.8rem;
+            color: #00a8ff;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-align: center;
+            padding: 10px;
+            background-color: white;
+            border-radius: 10px;
+            border: 2px solid #eee;
+            margin: 15px 0;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .status-premium {
+            background-color: #ffeaa7;
+            color: #e17055;
+        }
+        
+        .status-not-premium {
+            background-color: #dfe6e9;
+            color: #636e72;
+        }
+        
+        .instructions {
+            background-color: #fff9e6;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 5px solid #fdcb6e;
+        }
+        
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .instructions h3 i {
+            margin-right: 10px;
+            color: #fdcb6e;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .channel-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .channel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .channel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .channel-header i {
+            font-size: 2.5rem;
+            color: #25D366;
+            margin-right: 15px;
+        }
+        
+        .channel-header h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+        
+        .channel-description {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        
+        .channel-link {
+            display: block;
+            text-align: center;
+            background-color: #25D366;
+            color: white;
+            padding: 18px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .channel-link:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        .channel-link i {
+            margin-right: 10px;
+        }
+        
+        .channel-features {
+            margin-top: 30px;
+        }
+        
+        .channel-features h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .feature i {
+            color: #25D366;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #7f8c8d;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .copy-btn {
+            background-color: #00a8ff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-left: 10px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background-color: #0097e6;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .payment-card, .channel-card {
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .phone-number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Payment Gateway</h1>
+            <p>Lakukan pembayaran dengan mudah dan aman melalui DANA</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="payment-card">
+                <div class="card-header">
+                    <i class="fas fa-wallet"></i>
+                    <h2>Pembayaran DANA</h2>
+                </div>
+                
+                <div class="payment-info">
+                    <h3>Informasi Pembayaran</h3>
+                    <div class="payment-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Metode Pembayaran</span>
+                            <span class="detail-value">DANA</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Status Akun</span>
+                            <span class="status-badge status-not-premium">Belum Premium</span>
+                        </div>
+                    </div>
+                    
+                    <div class="phone-number" id="phoneNumber">0836 7447 985</div>
+                    
+                    <div style="text-align: center;">
+                        <button class="copy-btn" id="copyBtn">
+                            <i class="fas fa-copy"></i> Salin Nomor
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> Petunjuk Pembayaran</h3>
+                    <ol>
+                        <li>Buka aplikasi DANA di smartphone Anda</li>
+                        <li>Pilih menu "Kirim" atau "Transfer"</li>
+                        <li>Masukkan nomor tujuan: <strong>08367447985</strong></li>
+                        <li>Masukkan jumlah pembayaran sesuai dengan tagihan</li>
+                        <li>Konfirmasi dan selesaikan transaksi</li>
+                        <li>Simpan bukti pembayaran untuk verifikasi</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="channel-card">
+                <div class="channel-header">
+                    <i class="fab fa-whatsapp"></i>
+                    <h2>Saluran WhatsApp</h2>
+                </div>
+                
+                <p class="channel-description">
+                    Bergabunglah dengan saluran WhatsApp kami untuk mendapatkan informasi terbaru, 
+                    pembaruan layanan, dan penawaran eksklusif lainnya.
+                </p>
+                
+                <a href="https://whatsapp.com/channel/0029Vb6ttXxKbYMVAqAIy62p" target="_blank" class="channel-link">
+                    <i class="fab fa-whatsapp"></i> Bergabung dengan Saluran
+                </a>
+                
+                <div class="channel-features">
+                    <h3>Manfaat Bergabung</h3>
+                    <div class="features-list">
+                        <div class="feature">
+                            <i class="fas fa-bell"></i>
+                            <span>Informasi pembaruan layanan langsung</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gift"></i>
+                            <span>Penawaran promo eksklusif</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-headset"></i>
+                            <span>Dukungan pelanggan yang responsif</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Pemberitahuan penting seputar pembayaran</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Payment Gateway. Semua hak dilindungi.</p>
+            <p>Untuk bantuan lebih lanjut, hubungi kami melalui saluran WhatsApp di atas.</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> Nomor DANA berhasil disalin!
+    </div>
+    
+    <script>
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const phoneNumber = document.getElementById('phoneNumber').innerText.replace(/\s/g, '');
+            navigator.clipboard.writeText(phoneNumber).then(() => {
+                showNotification();
+            });
+        });
+        
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
